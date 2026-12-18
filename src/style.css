@@ -553,3 +553,17 @@ body {
     transform: translateY(-1px);
   }
 }
+
+/* Hidden from view but still read by search engines and screen readers.
+   (display: none would hide it from screen readers too.) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

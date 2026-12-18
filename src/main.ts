@@ -3,8 +3,6 @@ import monkeyMusicImg from './assets/monkey-music.jpg';
 import { bandcamps } from './bandcamps';
 import { albums } from './albums';
 
-const app = document.querySelector<HTMLElement>('#app')!;
-
 const space = new Array(80).fill(' ').join('');
 const marqueeText = `
   Thank you for visiting my Web-Site!${space}
@@ -24,20 +22,15 @@ const animateBumpyText = (text: string) => {
   return chars.join('');
 };
 
+// The section heading lives in index.html; this only fills in the players.
 const bandcampSection = () => {
-  return `
-  <div class="portfolio section">
-    <h3>listen </h3>
-
-    ${bandcamps
-      .map((item) => {
-        return `<div class="bandcamp-wrapper">
+  return bandcamps
+    .map((item) => {
+      return `<div class="bandcamp-wrapper">
         <iframe sandbox="allow-scripts allow-same-origin allow-forms allow-popups" style="border: 0; margin: 0 auto; margin-top: 2rem; width: 100%; max-width: 600px; height: 120px;" src="${item.embedUrl}" seamless><a href="${item.albumUrl}">${item.embedTitle}</a></iframe>
       </div>`;
-      })
-      .join('')}
-  </div>
-  `;
+    })
+    .join('');
 };
 
 const listeningSection = () => {
@@ -58,175 +51,9 @@ const listeningSection = () => {
     .join('');
 };
 
-app.innerHTML = `
-
-  <div class="hero-area">
-    <div class="piano-image"></div>
-
-    <div class="statement">
-      <ul>
-        <li>Piano</li>
-        <li>Composition</li>
-        <li>Production</li>
-        <li>Music for games</li>
-        <li>All genre</li>
-      </ul>
-
-      <div class="quote">
-        <div>"I love Music!"</div>
-        <div>&mdash; Evan Tarrh</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="portfolio section">
-    <h3>recent </h3>
-    <ul>
-      <li class="star">
-        <span class="thing-title sunrise"><a href="https://bsky.app/profile/etarrh.bsky.social/post/3mvxfg4bctc2s">Sunrise</a></span>
-        &nbsp;&nbsp;&nbsp;
-        <span class="tag">game ⍢</span>
-        <span class="separator">⟡</span>
-        <span class="cta">play on <a href="https://mtthgn.itch.io/sun-rise">itch.io</a></span>
-        <div class="description">
-          Made music & sounds for Sunrise, a platformer made for Game Boy Advance. Entered into GBA Game Jam 2026.
-        </div>
-      </li>
-      <li class="star">
-        <span class="thing-title ply"><a href="https://www.youtube.com/watch?v=RxD7EqdSaZI">Ply</a></span>
-        &nbsp;&nbsp;&nbsp;
-        <span class="tag">chamber music ❀</span>
-        <span class="separator">⟡</span>
-        <span class="cta">watch on <a href="https://www.youtube.com/watch?v=RxD7EqdSaZI">youtube</a></span>
-        <div class="description">
-          A piece of chamber music for piano, cello, and trumpet. Written for Walden Creative Musicians Retreat 2026.
-        </div>
-      </li>
-      <li class="star">
-        <span class="thing-title feb-2026"><a href="https://evantarrh.bandcamp.com/album/february-2026">23 Songs I Made In February 2026</a></span>
-        &nbsp;&nbsp;&nbsp;
-        <span class="tag">album ◉</span>
-        <span class="separator">⟡</span>
-        <span class="cta">listen on <a href="https://evantarrh.bandcamp.com/album/february-2026">bandcamp</a></span>
-        <div class="description">
-          I did a song-a-day challenge in February 2026. Lots of different kinds of sounds in there!
-        </div>
-      </li>
-    </ul>
-  </div>
-
-  <div class="portfolio section">
-    <h3>more </h3>
-    <ul class="more-list">
-      <li>
-        <span>
-          <span class="thing-title-simple">
-            <a href="https://evantarrh.bandcamp.com/album/undergrowth-single">Undergrowth&nbsp;</a>
-          </span>
-          <span class="tag">single ⚀</span>
-          <span class="separator-small">•</span>
-        </span>
-        <span class="description-small">song featured on Infloresce Records' 2025 Snowdrop Festival</span>
-      </li>
-      <li>
-        <span>
-          <span class="thing-title-simple">
-            <a href="https://evantarrh.bandcamp.com/album/songs-for-wayward-minds">songs for wayward minds&nbsp;</a>
-          </span>
-          <span class="tag">album ◉</span>
-        </span>
-        <span class="description-small">ambient-ish cozy music from 2024. songs to do laundry to</span>
-      </li>
-      <li>
-        <span>
-          <span class="thing-title-simple">
-            <a href="https://evantarrh.bandcamp.com/album/more-room-2-grow">room 2 grow&nbsp;</a>
-          </span>
-          <span class="tag">album ◉</span>
-        </span>
-        <span class="description-small">2022 album with limited-edition print and 19 bonus tracks</span>
-      </li>
-      <li>
-        <span>
-          <span class="thing-title-simple">
-            <a href="https://mariopartygod.itch.io/bug-band-beta">bug band&nbsp;</a>
-          </span>
-          <span class="tag">game ⍢</span>
-        </span>
-        <span class="description-small">narrative + rhythm game about bugs who rock out</span>
-      </li>
-      <li>
-        <span>
-          <span class="thing-title-simple">
-            <a href="https://evantarrh.bandcamp.com/album/truffle-hogs-ost">Truffle Hogs&nbsp;</a>
-          </span>
-          <span class="tag">game ⍢</span>
-        </span>
-        <span class="description-small">peaked #2 on iOS App Store multiplayer games chart</span>
-      </li>
-      <li>
-        <span>
-          <span class="thing-title-simple">
-            <a href="http://podcasts.apple.com/us/podcast/techsetters/id1515330905">Techsetters (theme song)&nbsp;</a>
-          </span>
-          <span class="tag">podcast ☊</span>
-        </span>
-        <span class="description-small">70+ ratings on Apple Podcasts</span>
-      </li>
-      <li>
-        <span>
-          <span class="thing-title-simple">
-            <a href="https://visibleworld.neocities.org/jam/">jam&nbsp;</a>
-          </span>
-          <span class="tag">game ⍢</span>
-        </span>
-        <span class="description-small">short n sweet web game</span>
-      </li>
-      <li>
-        <span>
-            <span class="thing-title-simple">
-              <a href="https://evantarrh.bandcamp.com/album/present">Present&nbsp;</a>
-            </span>
-            <span class="tag">album ◉</span>
-        </span>
-        <span class="description-small">2019 album with song featured on BBC Radio One</span>
-      </li>
-    </ul>
-  </div>
-
-  ${bandcampSection()}
-
-  <div class="portfolio section">
-    <h3>albums i really like</h3>
-    <div class="small-album-section-info">(a random selection from a very occasionally updated list)</div>
-    <ul>
-      ${listeningSection()}
-    </ul>
-  </div>
-
-  <div class="portfolio section">
-    <h3 id="marquee-trigger">evan </h3>
-    <br>
-    <marquee class="marquee" id="marquee">${animateBumpyText(marqueeText)}</marquee>
-  </div>
-
-
-  <div class="footie">
-    <div class="ev-image"></div>
-
-    <div class="socials">
-      <ul>
-        <li><a href="https://evantarrh.bandcamp.com">Bandcamp</a></li>
-        <li><a href="https://soundcloud.com/evantarrh">Soundcloud</a></li>
-        <li><a href="https://instagram.com/evantarrh">Instagram</a></li>
-        <li><a href="https://bsky.app/profile/etarrh.bsky.social">Bluesky <span class="disclaimer">(mostly shitposts)</span></a>
-        <li><a class="email" id="email-me">Email me :)</a></li>
-      </ul>
-    </div>
-
-    <a class="old-link" href="/folio.html">old site</a>
-  </div>
-`;
+document.querySelector<HTMLElement>('#bandcamp-list')!.innerHTML = bandcampSection();
+document.querySelector<HTMLElement>('#album-list')!.innerHTML = listeningSection();
+document.querySelector<HTMLElement>('#marquee')!.innerHTML = animateBumpyText(marqueeText);
 
 const emailLink = document.getElementById('email-me')!;
 emailLink.addEventListener('click', () => {
